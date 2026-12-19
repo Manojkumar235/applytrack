@@ -52,4 +52,56 @@ describe("GC-07 plain-text application backup", () => {
       `applytrack-${"a".repeat(40)}-2026-01-20.txt`
     );
   });
+
+  it("handles adversarial filenames and malformed dates safely", () => {
+    const cases: Array<[string, string, string]> = [
+      ["../../etc/passwd", "2026-01-20", "applytrack-etc-passwd-2026-01-20.txt"],
+      ["CON", "2026-01-20", "applytrack-con-2026-01-20.txt"],
+      [
+        "<script>alert(1)</script>",
+        "2026-01-20",
+        "applytrack-script-alert-1-script-2026-01-20.txt",
+      ],
+      ["🚀🔥", "2026-01-20", "applytrack-application-2026-01-20.txt"],
+      ["Acme\r\n\x00Corp", "2026-01-20", "applytrack-acme-corp-2026-01-20.txt"],
+      ["Acme", "not-a-date", "applytrack-acme-backup.txt"],
+    ];
+
+    for (const [company, date, expected] of cases) {
+      const filename = buildBackupFilename(company, date);
+      expect(filename).toBe(expected);
+      expect(filename).toMatch(/^applytrack-[a-z0-9-]+-[a-z0-9-]+\.txt$/);
+      expect(filename).not.toContain("..");
+      expect(filename).not.toContain("/");
+      expect(filename).not.toContain("\\");
+    }
+  });
+
+  it("preserves formula and XSS remarks as plain text without internal fields", () => {
+    const sample: JobApplicationDetailDto = {
+      id: "660e8400-e29b-41d4-a716-446655440111",
+      company: "Ledger Co",
+      role: "QA Engineer",
+      source: null,
+      stage: "applied",
+      appliedDate: "2026-02-01",
+      resumeLabel: null,
+      resumeUrl: null,
+      nextFollowUpDate: null,
+      hasRemarks: true,
+      remarks: "=CMD|' /C calc'!A0\n<script>alert(1)</script>",
+      archivedAt: null,
+      createdAt: "2026-02-01T08:00:00.000Z",
+      updatedAt: "2026-02-01T08:00:00.000Z",
+    };
+
+    const output = buildApplicationTxtBackup(sample);
+
+    expect(output).toContain("=CMD|' /C calc'!A0\n<script>alert(1)</script>");
+    expect(output).not.toContain(sample.id);
+    expect(output).not.toContain("userId");
+    expect(output).not.toContain(sample.createdAt);
+    expect(output).not.toContain(sample.updatedAt);
+    expect(output).not.toContain("hasRemarks");
+  });
 });
