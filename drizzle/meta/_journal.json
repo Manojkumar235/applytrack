@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797694734629,
+      "tag": "0000_init_applytrack_v1",
+      "breakpoints": true
+    }
+  ]
+}
