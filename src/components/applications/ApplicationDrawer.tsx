@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import {
   APPLICATION_STAGES,
@@ -21,6 +21,7 @@ import {
   type UpdateApplicationInput,
 } from "@/lib/applications/validation";
 import { getStageLabel } from "./StageBadge";
+import { useDialogFocusTrap } from "./useDialogFocusTrap";
 
 export type DrawerSubmitResult =
   | { ok: true }
@@ -90,15 +91,16 @@ export function ApplicationDrawer({
     Record<string, string[] | undefined>
   >({});
 
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !isSubmitting) {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isSubmitting, onClose]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useDialogFocusTrap({
+    isOpen: true,
+    containerRef: dialogRef,
+    initialFocusRef: closeButtonRef,
+    onClose,
+    disableEscapeClose: isSubmitting,
+  });
 
   useEffect(() => {
     if (mode !== "edit" || !initialItem || !onLoadDetail) {
@@ -203,6 +205,8 @@ export function ApplicationDrawer({
 
       {/* Slide-over panel */}
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="application-drawer-title"
@@ -216,6 +220,7 @@ export function ApplicationDrawer({
             {mode === "create" ? "Add Application" : "Edit Application"}
           </h2>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={() => {
               if (!isSubmitting) onClose();

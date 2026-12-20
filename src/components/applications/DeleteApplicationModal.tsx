@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   buildApplicationTxtBackup,
   buildBackupFilename,
   triggerTxtDownload,
 } from "@/lib/applications/txt-backup";
+import { useDialogFocusTrap } from "./useDialogFocusTrap";
 import type {
   JobApplicationDetailDto,
   JobApplicationListItemDto,
@@ -33,24 +34,19 @@ export function DeleteApplicationModal({
   onConfirmDelete,
   onClose,
 }: DeleteApplicationModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
   const [downloadBackup, setDownloadBackup] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    cancelButtonRef.current?.focus();
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !isDeleting) {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isDeleting, onClose]);
+  useDialogFocusTrap({
+    isOpen: true,
+    containerRef: dialogRef,
+    initialFocusRef: cancelButtonRef,
+    onClose,
+    disableEscapeClose: isDeleting,
+  });
 
   async function handleConfirm() {
     if (isDeleting) return;
@@ -106,6 +102,8 @@ export function DeleteApplicationModal({
       />
 
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="delete-modal-title"

@@ -7,23 +7,26 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
           <Link
             href="/"
-            className={`text-base font-semibold tracking-tight text-slate-900 ${FOCUS_RING}`}
+            className={`shrink-0 whitespace-nowrap text-base font-semibold tracking-tight text-slate-900 ${FOCUS_RING}`}
           >
             ApplyTrack
           </Link>
-          <nav aria-label="Primary" className="flex items-center gap-3">
+          <nav
+            aria-label="Primary"
+            className="flex shrink-0 items-center gap-2 sm:gap-3"
+          >
             <Link
               href="/sign-in"
-              className={`rounded-md px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 ${FOCUS_RING}`}
+              className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 sm:px-3 sm:text-sm ${FOCUS_RING}`}
             >
               Sign In
             </Link>
             <Link
               href="/sign-up"
-              className={`rounded-md bg-indigo-600 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-indigo-700 ${FOCUS_RING}`}
+              className={`whitespace-nowrap rounded-md bg-indigo-600 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 sm:px-3.5 sm:text-sm ${FOCUS_RING}`}
             >
               Create free account
             </Link>
