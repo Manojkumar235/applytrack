@@ -195,35 +195,35 @@ export function DemoClient() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-6">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1.5 px-2.5 sm:gap-4 sm:px-6">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-6">
             <Link
               href="/"
-              className={`text-base font-semibold tracking-tight text-slate-900 ${FOCUS_RING}`}
+              className={`shrink-0 whitespace-nowrap text-xs font-semibold tracking-tight text-slate-900 sm:text-base ${FOCUS_RING}`}
             >
               ApplyTrack
             </Link>
-            <nav aria-label="Demo navigation" className="flex items-center gap-4">
+            <nav aria-label="Demo navigation" className="flex items-center gap-1.5 sm:gap-4">
               <Link
                 href="/demo"
                 aria-current="page"
-                className={`flex h-14 items-center border-b-2 border-indigo-600 px-1 text-sm font-medium text-slate-900 ${FOCUS_RING}`}
+                className={`flex h-14 shrink-0 items-center whitespace-nowrap border-b-2 border-indigo-600 px-0.5 text-[11px] font-medium text-slate-900 sm:px-1 sm:text-sm ${FOCUS_RING}`}
               >
                 Demo Sandbox
               </Link>
             </nav>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             <Link
               href="/sign-in"
-              className={`rounded-md px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 ${FOCUS_RING}`}
+              className={`whitespace-nowrap rounded-md px-1.5 py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 sm:px-3 sm:text-sm ${FOCUS_RING}`}
             >
               Sign In
             </Link>
             <Link
               href="/sign-up"
-              className={`rounded-md bg-indigo-600 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-indigo-700 ${FOCUS_RING}`}
+              className={`whitespace-nowrap rounded-md bg-indigo-600 px-2 py-1.5 text-[11px] font-medium text-white hover:bg-indigo-700 sm:px-3.5 sm:text-sm ${FOCUS_RING}`}
             >
               Create free account
             </Link>
